@@ -144,6 +144,8 @@ public final class AstraVisualsClient implements ClientModInitializer {
                 && previousTargetHealth > 0
                 && !previousTarget.isAlive()) {
             playKillEffect(client, previousTarget);
+            previousTarget = null;
+            previousTargetHealth = -1;
         }
 
         if (client.targetedEntity instanceof LivingEntity living
@@ -176,7 +178,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
         var particle = switch (type) {
             case "Dino Chomp" -> ParticleTypes.CRIT;
             case "Wing Launch" -> ParticleTypes.END_ROD;
-            case "Purple Burst" -> ParticleTypes.FIREWORK;
+            case "Purple Burst" -> ParticleTypes.END_ROD;
             case "Portal Rift" -> ParticleTypes.PORTAL;
             case "Lightning" -> ParticleTypes.ELECTRIC_SPARK;
             case "Pixel Dissolve" -> ParticleTypes.END_ROD;
@@ -190,10 +192,8 @@ public final class AstraVisualsClient implements ClientModInitializer {
             double vx = Math.cos(angle) * 0.12;
             double vz = Math.sin(angle) * 0.12;
 
-            client.world.addParticle(
+            client.particleManager.addParticle(
                     particle,
-                    true,
-                    false,
                     x, y, z,
                     vx, 0.1, vz
             );
