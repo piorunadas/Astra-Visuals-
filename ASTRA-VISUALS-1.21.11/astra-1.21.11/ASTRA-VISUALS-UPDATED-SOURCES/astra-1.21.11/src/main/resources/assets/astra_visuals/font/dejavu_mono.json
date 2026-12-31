@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "astra_visuals:font/dejavu_mono.ttf",
+      "shift": [
+        0,
+        0
+      ],
+      "size": 11.0,
+      "oversample": 2.0
+    }
+  ]
+}

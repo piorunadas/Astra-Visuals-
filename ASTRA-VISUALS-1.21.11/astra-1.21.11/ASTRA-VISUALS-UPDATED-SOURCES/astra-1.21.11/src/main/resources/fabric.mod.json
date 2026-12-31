@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "astra_visuals",
+  "version": "${version}",
+  "name": "ASTRA VISUALS",
+  "description": "Purple client-side PvP HUD and visual customization suite.",
+  "authors": [
+    "ASTRA VISUALS"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "mixins": [
+    "astra_visuals.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "com.astravisuals.AstraVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
