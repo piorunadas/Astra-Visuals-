@@ -79,11 +79,11 @@ public final class AstraClickGuiScreen extends Screen {
     }
 
     private void drawText(DrawContext ctx, String value, int x, int y, int color, boolean shadow) {
-        ctx.drawText(textRenderer, Text.literal(value).setStyle(Style.EMPTY.withFont(AstraVisualsClient.selectedFont())), x, y, color, shadow);
+        ctx.drawText(textRenderer, Text.literal(value).setStyle(Style.EMPTY.withFont(new net.minecraft.text.StyleSpriteSource.Font(AstraVisualsClient.selectedFont()))), x, y, color, shadow);
     }
     private void drawCentered(DrawContext ctx, String value, int x, int y, int color) {
         ctx.drawCenteredTextWithShadow(textRenderer,
-                Text.literal(value).setStyle(Style.EMPTY.withFont(AstraVisualsClient.selectedFont())), x, y, color);
+                Text.literal(value).setStyle(Style.EMPTY.withFont(new net.minecraft.text.StyleSpriteSource.Font(AstraVisualsClient.selectedFont()))), x, y, color);
     }
 
     private void drawNav(DrawContext ctx, int x, int y, int mx, int my) {

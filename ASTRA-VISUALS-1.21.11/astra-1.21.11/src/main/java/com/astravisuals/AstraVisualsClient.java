@@ -78,7 +78,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
         return Identifier.of(MOD_ID, FONT_IDS[index]);
     }
     public static Text styledText(String value) {
-        return Text.literal(value).setStyle(net.minecraft.text.Style.EMPTY.withFont(selectedFont()));
+        return Text.literal(value).setStyle(net.minecraft.text.Style.EMPTY.withFont(new net.minecraft.text.StyleSpriteSource.Font(selectedFont())));
     }
     public static final String[] GLINT_STYLES = {
             "Aqua Light", "Gold", "Purple", "Rainbow", "Blue", "Black", "Emerald", "Ruby"
@@ -199,7 +199,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
                 + SKY_STYLES[style].toLowerCase(java.util.Locale.ROOT) + ".png");
         VertexConsumer vertices = context.consumers().getBuffer(RenderLayers.entityCutoutNoCull(texture));
         MatrixStack matrices = context.matrices();
-        var cameraPos = context.camera().getPos();
+        var cameraPos = client.gameRenderer.getCamera().getCameraPos();
         matrices.push();
         matrices.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
         MatrixStack.Entry entry = matrices.peek();
@@ -295,7 +295,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
                 || !(client.targetedEntity instanceof LivingEntity target) || target == client.player
                 || consumers == null) return;
 
-        var cameraPos = client.gameRenderer.getCamera().getPos();
+        var cameraPos = client.gameRenderer.getCamera().getCameraPos();
         var box = target.getBoundingBox();
         int style = MathHelper.clamp(config.targetStyleIndex, 0, TARGET_STYLES.length - 1);
         float health = MathHelper.clamp(target.getHealth() / Math.max(1.0f, target.getMaxHealth()), 0.0f, 1.0f);
@@ -601,7 +601,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
             if (!stack.isEmpty()) {
                 ctx.drawItem(stack, gearX + 1, y + 58);
                 drawCustomGlint(ctx, stack, gearX + 1, y + 58);
-                int durability = stack.isDamageable() ? 1 - stack.getDamage() / (float)stack.getMaxDamage() : 1;
+                float durability = stack.isDamageable() ? 1.0f - stack.getDamage() / (float) stack.getMaxDamage() : 1.0f;
                 int bar = durability > 0.5f ? 0xFF72D99A : durability > 0.2f ? 0xFFFFC45C : 0xFFFF6478;
                 ctx.fill(gearX + 2, y + 72, gearX + 16, y + 74, 0xFF494052);
                 ctx.fill(gearX + 2, y + 72, gearX + 2 + (int)(14 * durability), y + 74, bar);
