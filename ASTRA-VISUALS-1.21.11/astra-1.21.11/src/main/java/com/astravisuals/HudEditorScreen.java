@@ -16,9 +16,10 @@ public final class HudEditorScreen extends Screen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         renderBackground(ctx, mouseX, mouseY, delta);
         ctx.fill(0,0,width,height,0x44000000);
-        ctx.fill(12,12,Math.min(width-12,330),58,0xE8171422);
-        ctx.fill(12,12,Math.min(width-12,330),15,0xFF9B6BFF);
-        ctx.drawText(textRenderer,"ASTRA HUD EDITOR",22,25,0xFFB99BFF,false);
+        int accent = 0xFF000000 | (AstraVisualsClient.config.accentColor & 0xFFFFFF);
+        ctx.fill(12,12,Math.min(width-12,430),58,0xE8171422);
+        ctx.fill(12,12,Math.min(width-12,430),15,accent);
+        ctx.drawText(textRenderer,"ASTRA HUD EDITOR",22,25,accent,false);
         ctx.drawText(textRenderer,"Drag enabled HUD elements. Press ESC to save and exit.",22,40,0xFFFFFFFF,false);
         for (String module : AstraVisualsClient.MODULES) {
             if (!AstraVisualsClient.config.enabled.getOrDefault(module,true)) continue;
@@ -27,9 +28,9 @@ public final class HudEditorScreen extends Screen {
             int w = module.equals("Armor HUD") ? 116 : module.equals("Effect Timer") ? 154 : Math.max(100,textRenderer.getWidth(module)+18);
             int h = module.equals("Armor HUD") ? 86 : module.equals("Effect Timer") ? 92 : 20;
             ctx.fill(x,y,x+w,y+h,0xAA171323);
-            ctx.fill(x,y,x+2,y+h,0xFF9B6BFF);
+            ctx.fill(x,y,x+2,y+h,accent);
             ctx.drawText(textRenderer,module,x+7,y+6,0xFFFFFFFF,false);
-            ctx.drawText(textRenderer,"✥",x+w-13,y+5,0xFFB99BFF,false);
+            ctx.drawText(textRenderer,"✥",x+w-13,y+5,accent,false);
         }
         super.render(ctx,mouseX,mouseY,delta);
     }
@@ -43,7 +44,7 @@ public final class HudEditorScreen extends Screen {
                 if (!AstraVisualsClient.config.enabled.getOrDefault(module,true)) continue;
                 int x=AstraVisualsClient.config.x.getOrDefault(module,10);
                 int y=AstraVisualsClient.config.y.getOrDefault(module,10);
-                int w=module.equals("Armor HUD")?116:module.equals("Effect Timer")?154:130;
+                int w=module.equals("Armor HUD")?116:module.equals("Effect Timer")?154:Math.max(100,textRenderer.getWidth(module)+18);
                 int h=module.equals("Armor HUD")?86:module.equals("Effect Timer")?92:20;
                 if(mouseX>=x&&mouseX<=x+w&&mouseY>=y&&mouseY<=y+h) {
                     dragging=module; offsetX=(int)mouseX-x; offsetY=(int)mouseY-y; return true;
