@@ -8,8 +8,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
-import net.minecraft.client.util.KeyBindingCategory;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public final class AstraVisualsClient implements ClientModInitializer {
@@ -22,8 +22,8 @@ public final class AstraVisualsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        var category = KeyBindingCategory.create(
-                net.minecraft.util.Identifier.of(MOD_ID, "main")
+        KeyBinding.Category category = new KeyBinding.Category(
+                Identifier.of(MOD_ID, "main")
         );
 
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
@@ -55,7 +55,8 @@ public final class AstraVisualsClient implements ClientModInitializer {
             drawContext.fill(x, y, x + 3, y + height, PURPLE);
 
             drawContext.drawText(client.textRenderer,
-                    Text.literal("ASTRA VISUALS"), x + 9, y + 6, PURPLE, false);
+                    Text.literal("ASTRA VISUALS"),
+                    x + 9, y + 6, PURPLE, false);
 
             drawContext.drawText(client.textRenderer,
                     Text.literal("FPS: " + client.getCurrentFps()),
@@ -73,7 +74,8 @@ public final class AstraVisualsClient implements ClientModInitializer {
             }
 
             drawContext.drawText(client.textRenderer,
-                    Text.literal(pingText), x + 9, y + 32, 0xFFD8C9FF, false);
+                    Text.literal(pingText),
+                    x + 9, y + 32, 0xFFD8C9FF, false);
         });
     }
 
