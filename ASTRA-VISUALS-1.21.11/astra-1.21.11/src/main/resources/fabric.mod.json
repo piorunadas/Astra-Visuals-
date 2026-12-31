@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "astra_visuals",
+  "version": "${version}",
+  "name": "ASTRA VISUALS",
+  "description": "A modern purple-themed client-side visual PvP mod.",
+  "authors": [
+    "ASTRA VISUALS"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.astravisuals.AstraVisualsClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
