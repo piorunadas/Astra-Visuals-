@@ -1,3 +1,4 @@
+
 package com.astravisuals;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -7,6 +8,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.client.util.KeyBindingCategory;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
 
@@ -20,11 +22,15 @@ public final class AstraVisualsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        var category = KeyBindingCategory.create(
+                net.minecraft.util.Identifier.of(MOD_ID, "main")
+        );
+
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.astra_visuals.open_menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_J,
-                "category.astra_visuals.main"
+                category
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -35,6 +41,7 @@ public final class AstraVisualsClient implements ClientModInitializer {
 
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
+
             if (!hudEnabled || client.player == null || client.options.hudHidden) {
                 return;
             }
@@ -46,17 +53,27 @@ public final class AstraVisualsClient implements ClientModInitializer {
 
             drawContext.fill(x, y, x + width, y + height, DARK);
             drawContext.fill(x, y, x + 3, y + height, PURPLE);
-            drawContext.drawText(client.textRenderer, Text.literal("ASTRA VISUALS"), x + 9, y + 6, PURPLE, false);
-            drawContext.drawText(client.textRenderer, Text.literal("FPS: " + client.getCurrentFps()), x + 9, y + 19, 0xFFFFFFFF, false);
+
+            drawContext.drawText(client.textRenderer,
+                    Text.literal("ASTRA VISUALS"), x + 9, y + 6, PURPLE, false);
+
+            drawContext.drawText(client.textRenderer,
+                    Text.literal("FPS: " + client.getCurrentFps()),
+                    x + 9, y + 19, 0xFFFFFFFF, false);
 
             String pingText = "PING: --";
-            if (client.getNetworkHandler() != null && client.player != null) {
-                var entry = client.getNetworkHandler().getPlayerListEntry(client.player.getUuid());
+
+            if (client.getNetworkHandler() != null) {
+                var entry = client.getNetworkHandler()
+                        .getPlayerListEntry(client.player.getUuid());
+
                 if (entry != null) {
                     pingText = "PING: " + entry.getLatency() + " ms";
                 }
             }
-            drawContext.drawText(client.textRenderer, Text.literal(pingText), x + 9, y + 32, 0xFFD8C9FF, false);
+
+            drawContext.drawText(client.textRenderer,
+                    Text.literal(pingText), x + 9, y + 32, 0xFFD8C9FF, false);
         });
     }
 
