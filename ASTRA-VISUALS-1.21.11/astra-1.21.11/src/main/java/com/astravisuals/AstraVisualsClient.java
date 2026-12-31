@@ -127,14 +127,23 @@ public final class AstraVisualsClient implements ClientModInitializer {
             double vx = Math.cos(a) * 0.12;
             double vz = Math.sin(a) * 0.12;
             switch (type) {
-                case "Dino Chomp" -> client.world.addParticle(ParticleTypes.CRIT, x, y, z, vx, 0.10, vz);
-                case "Wing Launch" -> client.world.addParticle(ParticleTypes.END_ROD, x, y, z, vx, 0.18, vz);
-                case "Portal Rift" -> client.world.addParticle(ParticleTypes.PORTAL, x, y, z, vx, 0.08, vz);
-                case "Lightning" -> client.world.addParticle(ParticleTypes.ELECTRIC_SPARK, x, y, z, vx, 0.1, vz);
-                case "Pixel Dissolve" -> client.world.addParticle(ParticleTypes.END_ROD, x, y, z, vx, 0.16, vz);
-                case "Cloud Pop" -> client.world.addParticle(ParticleTypes.CLOUD, x, y, z, vx, 0.04, vz);
-                case "Totem Spark" -> client.world.addParticle(ParticleTypes.TOTEM_OF_UNDYING, x, y, z, vx, 0.13, vz);
-                default -> client.world.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z, vx, 0.08, vz);
+                var particle = switch (effectName) {
+    case "Dino Chomp" -> ParticleTypes.CRIT;
+    case "Wing Launch" -> ParticleTypes.END_ROD;
+    case "Portal Rift" -> ParticleTypes.PORTAL;
+    case "Lightning" -> ParticleTypes.ELECTRIC_SPARK;
+    case "Pixel Dissolve" -> ParticleTypes.END_ROD;
+    case "Cloud Pop" -> ParticleTypes.CLOUD;
+    case "Totem Spark" -> ParticleTypes.TOTEM_OF_UNDYING;
+    default -> ParticleTypes.REVERSE_PORTAL;
+};
+
+client.world.addParticle(
+    particle,
+    true,
+    x, y, z,
+    vx, 0.1, vz
+);
             }
         }
         animationStart = Util.getMeasuringTimeMs();
